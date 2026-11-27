@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #09264d;
+  --navy-deep: #061a33;
+  --gold: #c99a43;
+  --gold-light: #e6c477;
+  --ink: #17263b;
+  --muted: #66758a;
+  --paper: #f6f8fb;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: white; font-family: Arial, Helvetica, sans-serif; }
+::selection { background: #e6c47766; }
+.container-site { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+.gold-gradient { background: linear-gradient(120deg, #e0bd72, #bd8730); }
+.hero-bg { background: radial-gradient(circle at 82% 18%, #244b77 0, #102f55 32%, #071d39 73%); }
+.section-pad { padding-block: 84px; }
+.card-shadow { box-shadow: 0 12px 36px rgba(8, 30, 59, .07); }
+.input-field { width: 100%; border: 1px solid #d8e0e9; border-radius: 9px; padding: 12px 13px; background: white; color: var(--ink); outline: none; }
+.input-field:focus { border-color: var(--gold); box-shadow: 0 0 0 3px #c99a4322; }
+@media (max-width: 640px) {
+  .container-site { width: min(100% - 30px, 1160px); }
+  .section-pad { padding-block: 62px; }
+}
