@@ -1,4 +1,4 @@
-// File: C:\Users\jesus\Desktop\cisco-nextjs\app\layout.tsx
+// File: C:\Users\JCisco\Desktop\progra\seguros\seguros\app\layout.tsx
 import * as entry from '../../../app/layout.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

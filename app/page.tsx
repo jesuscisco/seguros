@@ -61,12 +61,7 @@ export default function HomePage() {
 
   return (
     <main className="overflow-hidden">
-      <div className="bg-[#09264d] py-2 text-xs text-blue-100">
-        <div className="container-site flex flex-wrap justify-between gap-2">
-          <span>Asesoría personalizada · Hermosillo, Sonora</span>
-          <a href={waLink("Hola, CISCO Seguros. Me gustaría recibir información.")} target="_blank" rel="noreferrer" className="hover:text-[#e6c477]">WhatsApp: 662 168 0616</a>
-        </div>
-      </div>
+      
 
       <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur">
         <div className="container-site flex h-[82px] items-center justify-between gap-5">
