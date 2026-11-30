@@ -1,11 +1,12 @@
 "use client";
+"use cl  key={item.title}ent";
 
 import Image from "next/image";
 import { useState } from "react";
 import {
   ArrowRight, ShieldCheck, HeartPulse, HeartHandshake, CarFront, House,
   BriefcaseBusiness, Users, Building2, CheckCircle2, Menu, X, MessageCircle,
-  ClipboardCheck, Clock3, Handshake, ChevronDown,
+  ClipboardCheck, Clock3, Handshake, ChevronDown,PiggyBank,
 } from "lucide-react";
 
 const WHATSAPP = "526621680616"; // +52 662 168 0616
@@ -13,6 +14,7 @@ const waLink = (message: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIC
 
 const personalProducts = [
   { title: "Seguro de vida", desc: "Ayuda a proteger la estabilidad económica de quienes más quieres.", icon: HeartHandshake },
+  { title: "Planes de retiro",desc:"Construye hoy el futuro que deseas. Conoce alternativas de ahorro y planeación para disfrutar de un retiro con mayor tranquilidad.",icon: PiggyBank,cta: "Conoce tus opciones"},
   { title: "Gastos médicos mayores", desc: "Conoce alternativas para cuidar tu salud y proteger tu patrimonio.", icon: HeartPulse },
   { title: "Seguro de auto", desc: "Protección para tu vehículo y respaldo ante imprevistos en el camino.", icon: CarFront },
   { title: "Seguro de hogar", desc: "Cuida tu casa, tus pertenencias y la tranquilidad de tu familia.", icon: House },
@@ -61,13 +63,7 @@ export default function HomePage() {
 
   return (
     <main className="overflow-hidden">
-      <div className="bg-[#09264d] py-2 text-xs text-blue-100">
-        <div className="container-site flex flex-wrap justify-between gap-2">
-          <span>Asesoría personalizada · Hermosillo, Sonora</span>
-          <a href={waLink("Hola, CISCO Seguros. Me gustaría recibir información.")} target="_blank" rel="noreferrer" className="hover:text-[#e6c477]">WhatsApp: 662 168 0616</a>
-        </div>
-      </div>
-
+    
       <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur">
         <div className="container-site flex h-[82px] items-center justify-between gap-5">
           <a href="#inicio" className="flex shrink-0 items-center gap-3" aria-label="CISCO Seguros, inicio">
@@ -103,8 +99,36 @@ export default function HomePage() {
       <section id="soluciones" className="section-pad bg-[#f7f8fa]">
         <div className="container-site">
           <div className="mx-auto mb-12 max-w-2xl text-center"><span className="text-[11px] font-extrabold uppercase tracking-[.2em] text-[#a7792b]">Soluciones para ti y los tuyos</span><h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#09264d] sm:text-[42px]">Protección personal y familiar</h2><p className="mt-4 text-base leading-7 text-slate-500">Cada persona y cada familia tiene necesidades distintas. Conversemos para identificar qué tipo de protección podría hacer sentido para ti.</p></div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {personalProducts.map(({title,desc,icon:Icon}) => <article key={title} className="group flex min-h-[250px] flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-[#d9c18f] hover:shadow-xl"><div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-[#f7f0e3] text-[#a8792c]"><Icon size={25}/></div><h3 className="text-lg font-bold text-[#09264d]">{title}</h3><p className="mt-2 flex-1 text-sm leading-6 text-slate-500">{desc}</p><a href="#cotizar" onClick={() => setProduct(title)} className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-[#9a6c22]">Solicitar información <ArrowRight size={15}/></a></article>)}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+            {personalProducts.map(({ title, desc, icon: Icon }, index) => {
+              // En escritorio: 3 tarjetas en la primera fila y 2 centradas en la segunda.
+              const placement =
+                index < 3
+                  ? "lg:col-span-2"
+                  : index === 3
+                    ? "lg:col-span-2 lg:col-start-2"
+                    : "lg:col-span-2 lg:col-start-4";
+
+              return (
+                <article
+                  key={title}
+                  className={`${placement} group flex min-h-[250px] flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-[#d9c18f] hover:shadow-xl`}
+                >
+                  <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-[#f7f0e3] text-[#a8792c]">
+                    <Icon size={25} />
+                  </div>
+                  <h3 className="text-lg font-bold text-[#09264d]">{title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-500">{desc}</p>
+                  <a
+                    href="#cotizar"
+                    onClick={() => setProduct(title)}
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-[#9a6c22]"
+                  >
+                    Solicitar información <ArrowRight size={15} />
+                  </a>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
