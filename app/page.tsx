@@ -63,7 +63,7 @@ export default function HomePage() {
 
   return (
     <main className="overflow-hidden">
-    
+      
       <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur">
         <div className="container-site flex h-[82px] items-center justify-between gap-5">
           <a href="#inicio" className="flex shrink-0 items-center gap-3" aria-label="CISCO Seguros, inicio">
